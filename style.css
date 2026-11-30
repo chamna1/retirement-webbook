@@ -213,3 +213,25 @@ input[type=search], #question-results, .font-controls button { border-radius: .3
   .hero-photo img { max-height: 17rem }
   .reading { width: 100%; border-inline: 0; border-radius: 0 }
 }
+
+.consult {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.25rem, 4vw, 2.6rem);
+  background: var(--green);
+  color: #fff9e9;
+  border-radius: .45rem;
+}
+.consult h2 { font: 600 clamp(1.65rem, 4vw, 2.25rem)/1.35 var(--serif); margin-bottom: .65rem }
+.consult h3 { margin: 0; font-size: 1rem }
+.consult p { word-break: keep-all }
+.consult-status { margin-top: 1rem; color: #f5e5c5 }
+.consult ul { padding-inline-start: 1.25rem; margin-block: .5rem 0 }
+.consult :focus-visible { outline-color: #f5e5c5 }
+.nav-consult { color: var(--green); font-weight: 700 }
+@media (max-width: 650px) {
+  .consult { grid-template-columns: 1fr }
+  .consult > div + div { border-top: 1px solid #f5e5c569; padding-top: 1rem }
+}
