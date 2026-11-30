@@ -237,6 +237,9 @@ input[type=search], #question-results, .font-controls button { border-radius: .3
 }
 
 .hero .author a:hover { color: #f5e5c5 }
+.share-button { background: transparent; cursor: pointer }
+.share-button[hidden] { display: none }
+.share-status:not(:empty) { margin-top: .55rem; color: #f5e5c5 }
 .author-profile {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);

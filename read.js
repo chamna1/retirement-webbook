@@ -8,6 +8,29 @@ function applySize() {
   root.style.setProperty('--reading-size', `${size / 16}rem`);
 }
 applySize();
+
+const shareButton = document.querySelector('[data-share-book]');
+if (shareButton && (navigator.share || navigator.clipboard?.writeText)) {
+  const status = document.querySelector('[data-share-status]');
+  const url = document.querySelector('link[rel="canonical"]').href;
+  shareButton.hidden = false;
+  shareButton.addEventListener('click', async () => {
+    status.textContent = '';
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: document.title, url });
+      } else {
+        await navigator.clipboard.writeText(url);
+        status.textContent = '웹북 링크를 복사했습니다.';
+      }
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        status.textContent = '주소창에서 웹북 링크를 복사해 주세요.';
+      }
+    }
+  });
+}
+
 for (const button of document.querySelectorAll('[data-size]')) {
   button.addEventListener('click', () => {
     size += button.dataset.size === 'up' ? 2 : -2;
