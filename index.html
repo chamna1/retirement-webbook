@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>내가 나로 살아가는 미래 설계 | 퇴직 고민, 130가지 답</title>
 <meta name="description" content="퇴직하고 마음에 걸리는 것을 누르면 짧은 답과 오늘 할 일이 나옵니다. 이준원이 모은 무료 FAQ입니다.">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0e2a33">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="은퇴, 다시 나로">
 <link rel="canonical" href="https://chamna1.github.io/retirement-webbook/">
 <meta name="naver-site-verification" content="9969ef11f9e6eff59ce97acf7ee1562a49ce1443">
 <meta property="og:type" content="website">
@@ -168,5 +173,6 @@ $('zoom').onclick=()=>{S.z=(S.z+1)%3;save();zoom();};
 const oldLink={contents:'#book',find:'#',consult:'#'},was=location.hash.slice(1);if(was in oldLink)history.replaceState(null,'',oldLink[was]);
 addEventListener('hashchange',go);zoom();go();if(was==='consult')setTimeout(()=>$('talk').scrollIntoView(),200);
 </script>
+<script src="/app.js"></script>
 </body>
 </html>
